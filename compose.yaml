@@ -1,0 +1,5 @@
+services:
+  dummy:
+    build:
+      context: .
+    image: rust-starter:dummy
