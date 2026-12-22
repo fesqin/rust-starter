@@ -11,6 +11,7 @@ updates:
     groups:
       infra:
         patterns: ["*"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -22,6 +23,7 @@ updates:
     groups:
       ci:
         patterns: ["*"]
+
   - package-ecosystem: cargo
     directory: /
     schedule:

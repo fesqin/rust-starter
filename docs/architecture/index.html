@@ -1,0 +1,81 @@
+<!--
+Doc-ID: ARCH-VIEWER-RUST-STARTER
+Version: 1.0.0
+Updated-UTC: 2026-12-22T11:21:16Z
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Architecture Diagrams</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 1200px; padding: 2rem 1.25rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+  h1 { font-size: 1.5rem; margin: 0 0 1.5rem; }
+  h2 { font-size: 1.1rem; margin: 0 0 0.75rem; }
+  section { margin: 0 0 2rem; }
+  .diagram { overflow-x: auto; border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 8px; padding: 1rem; margin: 0 0 1rem; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  #status { opacity: 0.75; }
+</style>
+</head>
+<body>
+<main>
+<h1>Architecture Diagrams</h1>
+<p id="status">Loading diagrams…</p>
+</main>
+<script src="./assets/mermaid.min.js"></script>
+<script>
+(async () => {
+  const main = document.querySelector("main");
+  const status = document.getElementById("status");
+  try {
+    const list = await fetch("diagrams.txt", { cache: "no-store" }).then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status} for diagrams.txt`);
+      return response.text();
+    });
+    const names = list.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    const docs = await Promise.all(names.map(async (name) => {
+      const response = await fetch(name, { cache: "no-store" });
+      if (!response.ok) throw new Error(`HTTP ${response.status} for ${name}`);
+      const text = await response.text();
+      const title = text.match(/^#\s+(.+)$/m)?.[1] ?? name;
+      const level = Number(text.match(/C4 Level\s+(\d+)/i)?.[1] ?? Number.MAX_SAFE_INTEGER);
+      const diagrams = [...text.matchAll(/```mermaid\s*\r?\n([\s\S]*?)```/g)].map((match) => match[1].trim());
+      return { name, title, level, diagrams };
+    }));
+    const ordered = docs.filter((doc) => doc.diagrams.length > 0).sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
+    if (ordered.length === 0) {
+      status.textContent = "No Mermaid diagrams found in docs/architecture.";
+      return;
+    }
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: dark ? "dark" : "default" });
+    status.hidden = true;
+    for (const doc of ordered) {
+      const section = document.createElement("section");
+      const heading = document.createElement("h2");
+      heading.textContent = doc.title;
+      section.append(heading);
+      for (const source of doc.diagrams) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "diagram";
+        const pre = document.createElement("pre");
+        pre.className = "mermaid";
+        pre.textContent = source;
+        wrapper.append(pre);
+        section.append(wrapper);
+      }
+      main.append(section);
+    }
+    await mermaid.run({ querySelector: ".mermaid" });
+  } catch (error) {
+    status.hidden = false;
+    status.textContent = `Failed to load diagrams: ${error.message}`;
+  }
+})();
+</script>
+</body>
+</html>

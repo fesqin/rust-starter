@@ -1,0 +1,51 @@
+name: Architecture Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  MERMAID_VERSION: 13.0.0
+  MERMAID_SHA384: 4f1407b665f8d734fbf94b2eab62dcdaadd2731f0ee639ef492cd0a7d19ce22ea2904b2285c67c822dde2de84fddbe45
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Build site
+        run: |
+          set -euo pipefail
+          mkdir -p _site/assets
+          cp docs/architecture/*.md docs/architecture/index.html _site/
+          (cd docs/architecture && printf '%s\n' *.md | sort) > _site/diagrams.txt
+          curl --fail --silent --show-error --location \
+            "https://cdn.jsdelivr.net/npm/mermaid@${MERMAID_VERSION}/dist/mermaid.min.js" \
+            --output _site/assets/mermaid.min.js
+          echo "${MERMAID_SHA384}  _site/assets/mermaid.min.js" | sha384sum --check --status
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

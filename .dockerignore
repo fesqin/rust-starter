@@ -1,2 +1,13 @@
-/target
-/.git
+.git
+.github
+.gitignore
+.gitattributes
+.githooks
+.hadolint.yaml
+.rust-toolchain.toml
+bin
+compose.yaml
+docs
+target
+tests
+*.md

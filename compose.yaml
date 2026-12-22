@@ -2,4 +2,5 @@ services:
   dummy:
     build:
       context: .
+      dockerfile: Dockerfile
     image: rust-starter:dummy

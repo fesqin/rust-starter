@@ -1,0 +1,8 @@
+#!/bin/sh
+# Doc-ID: HOOK-PRE-COMMIT
+# Version: 1.0.0
+# Updated-UTC: 2026-12-21T14:09:20Z
+
+set -eu
+
+make pre-commit
