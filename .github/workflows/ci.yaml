@@ -30,11 +30,13 @@ jobs:
         with:
           cache: true
 
-      - name: Check formatting
-        run: cargo fmt --all -- --check
+      - name: Install just
+        uses: taiki-e/install-action@v2
+        with:
+          tool: just@1.60.0
 
-      - name: Clippy
-        run: cargo clippy --locked --workspace --all-targets --all-features
+      - name: Lint
+        run: just lint
 
   dockerlint:
     name: Dockerfile Lint
@@ -71,15 +73,17 @@ jobs:
       - name: Run tests
         run: cargo test --locked --workspace
 
-      - name: Install cargo-llvm-cov
+      - name: Install Linux coverage tools
         if: runner.os == 'Linux'
         uses: taiki-e/install-action@v2
         with:
-          tool: cargo-llvm-cov@0.9.4
+          tool: just@1.60.0, cargo-llvm-cov@0.9.4
 
       - name: Enforce coverage floor
         if: runner.os == 'Linux'
-        run: make coverage-check CARGO_LLVM_COV="$(command -v cargo-llvm-cov)"
+        env:
+          CARGO_LLVM_COV: cargo-llvm-cov
+        run: just coverage-check
 
   vuln:
     name: Vulnerability Check
@@ -93,10 +97,12 @@ jobs:
         with:
           cache: true
 
-      - name: Install cargo-audit
+      - name: Install audit tools
         uses: taiki-e/install-action@v2
         with:
-          tool: cargo-audit@0.23.0
+          tool: just@1.60.0, cargo-audit@0.23.0
 
       - name: Run cargo audit
-        run: make vuln CARGO_AUDIT="$(command -v cargo-audit)"
+        env:
+          CARGO_AUDIT: cargo-audit
+        run: just vuln

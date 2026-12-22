@@ -1,4 +1,4 @@
-FROM rust:1.100.1-alpine AS build
+FROM rust:1-alpine AS build
 
 WORKDIR /src
 COPY Cargo.toml Cargo.lock build.rs ./

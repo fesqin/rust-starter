@@ -1,16 +1,12 @@
 # C4 Level 1: System Context
 
-Doc-ID: ARCH-CONTEXT-RUST-STARTER
-Version: 1.1.0
-Updated-UTC: 2026-12-22T11:21:16Z
-
 Who uses `rust-starter` and which external systems it depends on. This file is the worked example for the format required by `AGENTS.md` under Architecture modeling (C4).
 
 ```mermaid
 C4Context
     title System Context diagram for rust-starter
 
-    Person(contributor, "Contributor", "Clones the template and runs the Makefile targets")
+    Person(contributor, "Contributor", "Clones the template and runs the just recipes")
     System(repo, "rust-starter", "Public Rust repository template with lint, test, and security gates")
 
     System_Ext(github, "GitHub", "Hosts the repository and runs the CI workflows")

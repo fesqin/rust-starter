@@ -1,9 +1,5 @@
 # C4 Level 3: Component
 
-Doc-ID: ARCH-COMPONENT-RUST-STARTER
-Version: 1.0.0
-Updated-UTC: 2026-12-21T14:09:20Z
-
 The internals of `src/greet.rs`, the only module holding reusable logic in this template.
 
 ```mermaid
