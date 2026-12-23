@@ -1,6 +1,6 @@
 set minimum-version := "1.60.0"
 
-binary := "rust-starter"
+binary := replace_regex(read(justfile_directory() / "Cargo.toml"), '(?s).*?\[package\].*?\bname\s*=\s*"([^"]+)".*', "$1")
 coverage_min := env("COVERAGE_MIN", "80")
 cargo_audit_version := env("CARGO_AUDIT_VERSION", "0.23.0")
 cargo_llvm_cov_version := env("CARGO_LLVM_COV_VERSION", "0.9.4")

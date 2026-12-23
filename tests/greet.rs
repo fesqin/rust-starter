@@ -14,7 +14,7 @@ fn greets_empty_input_as_world() {
 
 #[test]
 fn binary_prints_greeting() {
-    let output = Command::new(env!("CARGO_BIN_EXE_rust-starter"))
+    let output = Command::new(env!(concat!("CARGO_BIN_EXE_", env!("CARGO_PKG_NAME"))))
         .output()
         .expect("binary should run");
 

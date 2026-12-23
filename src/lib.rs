@@ -1,3 +1,3 @@
-//! Reusable library code for the `rust-starter` template.
+//! Reusable library code for this starter template.
 
 pub mod greet;
