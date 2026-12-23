@@ -30,7 +30,7 @@ compose.yaml           service definition for the image
 .rust-toolchain.toml   pinned Rust toolchain and components
 ```
 
-The `[package] name` in `Cargo.toml` is the project-name parameter: `just build`, the integration test binary, the library crate (`-` becomes `_`), and the Docker binary derive from it. Renaming the package also requires replacing the `rust_starter` crate identifier in `src/main.rs`, `src/greet.rs`, and `tests/greet.rs`, then running `cargo update --workspace` to refresh `Cargo.lock`. `compose.yaml` has no explicit image name, so Compose derives it from the project name (the directory name, or `COMPOSE_PROJECT_NAME`).
+The `[package] name` in `Cargo.toml` is the project-name parameter: `just build`, the integration test binary, the library crate (`-` becomes `_`), and the binary target built by Docker derive from it. Renaming the package also requires replacing the `rust_starter` crate identifier in `src/main.rs`, `src/greet.rs`, and `tests/greet.rs`, then running `cargo update --workspace` to refresh `Cargo.lock`. `compose.yaml` has no explicit image name, so Compose derives it from the project name (the directory name, or `COMPOSE_PROJECT_NAME`).
 
 ## Commands
 
